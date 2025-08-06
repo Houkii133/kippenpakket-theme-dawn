@@ -1,0 +1,38 @@
+{% schema %}
+{
+  "name": "Categorie blokken",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Categorie blokken"
+    }
+  ]
+}
+{% endschema %}
+
+<div style="padding: 20px; background: #fff;">
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+    <a
+      href="/collections/kippenvoer"
+      style="flex:1; min-width: 100px; text-align: center; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-decoration: none;"
+    >
+      <img loading="lazy" src="{{ 'kippenvoer-icon.png' | asset_url }}" alt="Kippenvoer" style="width: 50px; height: 50px;">
+      <p style="margin-top: 10px; font-weight: bold; color: #333;">Kippenvoer</p>
+    </a>
+    <a
+      href="/collections/kippensnacks"
+      style="flex:1; min-width: 100px; text-align: center; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-decoration: none;"
+    >
+      <img loading="lazy" src="{{ 'kippensnacks-icon.png' | asset_url }}" alt="Kippensnacks" style="width: 50px; height: 50px;">
+      <p style="margin-top: 10px; font-weight: bold; color: #333;">Kippensnacks</p>
+    </a>
+    <a
+      href="/collections/overige-producten"
+      style="flex:1; min-width: 100px; text-align: center; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-decoration: none;"
+    >
+      <img loading="lazy" src="{{ 'overige-icon.png' | asset_url }}" alt="Overige Producten" style="width: 50px; height: 50px;">
+      <p style="margin-top: 10px; font-weight: bold; color: #333;">Overige Producten</p>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+{% schema %}
+{
+  "name": "Homepage blokken",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero afbeelding"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero tekst",
+      "default": "De beste supplementen voor jouw kippen"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Hero knop link"
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Hero knop tekst",
+      "default": "Bekijk de aanbiedingen"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Homepage blokken"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Hero Banner -->
+<div style="position: relative; text-align: center;">
+  {% if section.settings.hero_image != blank %}
+    <img loading="lazy" src="{{ section.settings.hero_image | img_url: '1600x' }}" alt="Hero" style="width: 100%; height: auto;">
+  {% endif %}
+  <div style="position: absolute; top: 20%; left: 10%; background: rgba(255,255,255,0.85); padding: 20px 30px; border-radius: 8px;">
+    <h1 style="font-size: 26px; font-weight: bold;">{{ section.settings.hero_heading }}</h1>
+    <a
+      href="{{ section.settings.hero_button_link }}"
+      style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #2D55FF; color: white; font-weight: bold; border-radius: 5px; text-decoration: none;"
+    >
+      {{ section.settings.hero_button_text }}
+    </a>
+  </div>
+</div>
+
+
+
+<!-- CategorieBlokken -->
+<div style="padding: 40px 20px; background: #fff; text-align: center;">
+  <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+    <a
+      href="/collections/kippenvoer"
+      style="flex:1; min-width: 150px; max-width: 200px; padding: 20px; border: 1px solid #ddd; border-radius: 10px; text-decoration: none; box-shadow: 0 1px 5px rgba(0,0,0,0.1);"
+    >
+      <img loading="lazy" src="{{ 'https://cdn.shopify.com/s/files/1/0582/8090/2844/files/kippenvoer-icon-png.png?v=1746065331' | asset_url }}" alt="Kippenvoer" style="width: 40px;">
+      <p style="margin-top: 10px; font-weight: bold; color: #333;">Kippenvoer</p>
+    </a>
+    <a
+      href="/collections/natuurlijke-gezonde-kippensnacks"
+      style="flex:1; min-width: 150px; max-width: 200px; padding: 20px; border: 1px solid #ddd; border-radius: 10px; text-decoration: none; box-shadow: 0 1px 5px rgba(0,0,0,0.1);"
+    >
+      <img loading="lazy" src="{{ 'https://cdn.shopify.com/s/files/1/0582/8090/2844/files/Kippensnacks-icon-png.png?v=1746065331' | asset_url }}" alt="Kippensnacks" style="width: 40px;">
+      <p style="margin-top: 10px; font-weight: bold; color: #333;">Kippensnacks</p>
+    </a>
+    <a
+      href="/collections/all"
+      style="flex:1; min-width: 150px; max-width: 200px; padding: 20px; border: 1px solid #ddd; border-radius: 10px; text-decoration: none; box-shadow: 0 1px 5px rgba(0,0,0,0.1);"
+    >
+      <img loading="lazy" src="{{ 'https://cdn.shopify.com/s/files/1/0582/8090/2844/files/overige-producten-icon_png.png?v=1746065331' | asset_url }}" alt="Overige producten" style="width: 40px;">
+      <p style="margin-top: 10px; font-weight: bold; color: #333;">Overige Producten</p>
+    </a>
+  </div>
+</div>
+
+
+
+<!-- Populaire Producten -->
+<div style="padding: 40px 20px;">
+  <h2 style="text-align: center;">Populaire producten</h2>
+  <div class="grid grid--4-col-desktop grid--2-col-tablet grid--1-col-mobile">
+    {% for product in collections.all.products limit: 4 %}
+      <div class="grid__item">
+        <a href="{{ product.url }}" style="text-decoration: none;">
+          <img loading="lazy" src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}" style="width: 100%;">
+          <h3 style="margin-top: 10px; font-size: 16px; color: #222;">{{ product.title }}</h3>
+          <p>{{ product.price | money }}</p>
+        </a>
+        <form method="post" action="/cart/add">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          <button
+            type="submit"
+            style="padding: 10px; background-color: #orange; border: none; width: 100%; font-weight: bold;"
+          >
+            In winkelwagen
+          </button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+<!-- Klantreviews Sectie (Judge.me) -->
+<div style="padding: 40px 20px; background-color: #f9f9f9;">
+  <h2 style="text-align: center;">Wat onze klanten zeggen</h2>
+  <div id="judgeme_product_reviews" style="margin-top: 20px;"></div>
+</div>
+<script>
+  window.judgemeProductReviewsLoaded = function(){
+    judgemeWidget.show();
+  };
+</script>
+
+<!-- WhatsApp Contactknop -->
+<div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+  <a
+    href="https://wa.me/31853033592"
+    target="_blank"
+    style="background-color: #25D366; color: white; padding: 12px 20px; border-radius: 50px; text-decoration: none; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">
+    <imgsrc="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+      alt="WhatsApp"
+      style="width: 24px; height: 24px; margin-right: 10px;">
+    Stel je vraag
+  </a>
+</div>
